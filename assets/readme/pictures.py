@@ -152,7 +152,7 @@ def terminal(fonts: Path) -> str:
     mono, lead, left, top = Mono(fonts, 20.4), 32, 44, 62
     lines = TERMINAL.split("\n")
     height = top + lead * (len(lines) - 1) + 42
-    body, style, clock = "", "", 0.6
+    body, style, clock = "", "", 0.3
     width = 1280 - 2 * left
     for i, line in enumerate(lines):
         y = top + i * lead
@@ -162,13 +162,13 @@ def terminal(fonts: Path) -> str:
             typed = line[2:] if line[0] == "$" else line
             shown = f"{{y:$}} {{w:{typed}}}" if line[0] == "$" else f"{{d:{typed}}}"
             start = 2 if line[0] == "$" else 0
-            clock += 0.9 if i else 0
-            seconds = len(typed) * 0.045
+            clock += 0.5 if i else 0
+            seconds = len(typed) * 0.03
             # A command is uncovered letter by letter, as someone types it.
             style += (
                 f"#l{i}{{animation:s .01s {clock:.2f}s both}}"
                 f"#c{i}{{transform:scaleX(0);transform-origin:{left}px 0;"
-                f"animation:t {seconds:.2f}s {clock + 0.35:.2f}s steps({len(typed)}) both}}"
+                f"animation:t {seconds:.2f}s {clock + 0.2:.2f}s steps({len(typed)}) both}}"
             )
             covered = left + start * mono.cell
             body += (
@@ -176,14 +176,14 @@ def terminal(fonts: Path) -> str:
                 f'<clipPath id="k{i}"><rect id="c{i}" x="{left}" y="{y - 24}" width="{covered - left + len(typed) * mono.cell:.1f}" '
                 f'height="34"/></clipPath><g clip-path="url(#k{i})">{mono.line(shown, left, y)}</g></g>'
             )
-            clock += 0.35 + seconds + 0.35
+            clock += 0.2 + seconds + 0.2
         else:
             style += f"#l{i}{{animation:s .01s {clock:.2f}s both}}"
             body += f'<g id="l{i}">{mono.line(line, left, y)}</g>'
             if i + 1 < len(lines) and not lines[i + 1]:
                 clock += 0.25
         if i == 12:
-            clock += 1.6
+            clock += 1.1
     assert max(len(re.sub(r"\{\w:|\}", "", line)) for line in lines) * mono.cell <= width
     label = (
         "opentide validate --strict finds a type error in a rule's KQL query, at its line and column, "
