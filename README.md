@@ -11,3 +11,7 @@ The [organization's profile](profile/README.md), and the logo and pictures that 
 | [`assets/readme/`](assets/readme/) | The READMEs' banners and pictures, and the scripts that draw them |
 
 The READMEs load their pictures from `main` here, also on PyPI, npm and crates.io, where a release's page never changes. Keep a picture's name and what it shows when you redraw it.
+
+## Licence
+
+[EUPL-1.2](LICENSE).
