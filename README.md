@@ -1,7 +1,13 @@
-# opentide
+[![opentide: Catch the threats in a sea of events.](assets/readme/profile.svg)](https://opentide.org)
 
-Spec-driven development for agentic detection engineering: the opentide engine and its companion repositories.
+# opentidehq/.github
 
-- Site: [opentide.org](https://opentide.org)
-- Package: [`pip install opentide==0.1.0`](https://pypi.org/project/opentide/0.1.0/)
-- Org profile and brand assets live in this repository (`profile/`, `assets/`).
+The [organization's profile](profile/README.md), and the logo and pictures that opentide's repositories share.
+
+| Folder | Holds |
+| --- | --- |
+| [`profile/`](profile/) | What [github.com/opentidehq](https://github.com/opentidehq) shows |
+| [`assets/`](assets/) | The logo, the icon and the badges, as SVG and PNG |
+| [`assets/readme/`](assets/readme/) | The READMEs' banners and pictures, and the scripts that draw them |
+
+The READMEs load their pictures from `main` here, also on PyPI, npm and crates.io, where a release's page never changes. Keep a picture's name and what it shows when you redraw it.
